@@ -98,6 +98,55 @@
       ],
       "torch": "2.14.1+cu130",
       "device": "Tesla T4"
+    },
+    {
+      "started_utc": "2026-12-01T13:08:04+00:00",
+      "git": {
+        "commit": "be6b9581cd9dc4f0a851743cbdc3d30b94fe52e8",
+        "dirty": false
+      },
+      "python": "3.13.16",
+      "packages": {
+        "numpy": "2.4.6",
+        "scipy": "1.16.3",
+        "h5py": "3.14.0",
+        "PyYAML": "6.0.3",
+        "mediapipe": "1.2.3",
+        "opencv-contrib-python": "4.14.0.94"
+      },
+      "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+      "ffprobe": "ffprobe version 6.1.1-3ubuntu5 Copyright (c) 2007-2023 the FFmpeg developers",
+      "hardware": {
+        "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+        "machine": "x86_64",
+        "cpu_count": 12,
+        "memory_bytes": 56863301632,
+        "gpus": [
+          "NVIDIA L4"
+        ]
+      },
+      "argv": [
+        "--config",
+        "configs/deep_train_long.yaml",
+        "--data-root",
+        "/content/deep_data",
+        "--cache-dir",
+        "/content/deep_cache",
+        "--checkpoint-root",
+        "/content/drive/MyDrive/camera-breathing/checkpoints",
+        "--results-root",
+        "/content/drive/MyDrive/camera-breathing/results",
+        "--workers",
+        "8",
+        "--stage",
+        "final",
+        "--tune-run",
+        "20261128_scamps_deep-tune_s0",
+        "--run-id",
+        "20261202_scamps_deep-final-long_s0"
+      ],
+      "torch": "2.14.1+cu130",
+      "device": "NVIDIA L4"
     }
   ]
 }
