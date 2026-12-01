@@ -1,0 +1,54 @@
+{
+  "run_id": "20261128_ubfc_deep-eval_s0",
+  "sessions": [
+    {
+      "started_utc": "2026-11-30T23:03:52+00:00",
+      "git": {
+        "commit": "36185cafe559efb73f0b7b1606b86ea6b6cb6555",
+        "dirty": false
+      },
+      "python": "3.13.16",
+      "packages": {
+        "numpy": "2.4.6",
+        "scipy": "1.16.3",
+        "h5py": "3.14.0",
+        "PyYAML": "6.0.3",
+        "mediapipe": "1.2.3",
+        "opencv-contrib-python": "4.14.0.94"
+      },
+      "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+      "ffprobe": "ffprobe version 6.1.1-3ubuntu5 Copyright (c) 2007-2023 the FFmpeg developers",
+      "hardware": {
+        "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+        "machine": "x86_64",
+        "cpu_count": 12,
+        "memory_bytes": 89629184000,
+        "gpus": [
+          "NVIDIA A100-SXM4-40GB"
+        ]
+      },
+      "argv": [
+        "--final-run",
+        "20261128_scamps_deep-final_s0",
+        "--data-root",
+        "/content/deep_data",
+        "--checkpoint-root",
+        "/content/drive/MyDrive/camera-breathing/checkpoints",
+        "--results-root",
+        "/content/drive/MyDrive/camera-breathing/results",
+        "--work-dir",
+        "/content/work",
+        "--jobs",
+        "12",
+        "--dataset",
+        "ubfc",
+        "--run-id",
+        "20261128_ubfc_deep-eval_s0",
+        "--classic-run",
+        "20261127_ubfc_face-ladders_s0"
+      ],
+      "torch": "2.14.1+cu130",
+      "device": "NVIDIA A100-SXM4-40GB"
+    }
+  ]
+}
