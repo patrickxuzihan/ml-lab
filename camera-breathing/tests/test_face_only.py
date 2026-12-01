@@ -436,3 +436,10 @@ def test_pack_split_checks_the_free_space_first(tmp_path, monkeypatch):
     with pytest.raises(ValueError, match="needs 0.0 GB"):
         model_input.pack_split([tmp_path / "P000001.npz"], tmp_path / "packed", "breathing")
     assert not (tmp_path / "packed" / "frames.npy").exists()
+
+
+def test_the_long_training_config_only_doubles_the_epochs():
+    base = yaml.safe_load((PROJECT_DIR / "configs" / "deep_train.yaml").read_text())
+    long = yaml.safe_load((PROJECT_DIR / "configs" / "deep_train_long.yaml").read_text())
+    assert (base["train"].pop("epochs"), long["train"].pop("epochs")) == (30, 60)
+    assert long == base
