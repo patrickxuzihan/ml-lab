@@ -1,0 +1,30 @@
+{
+  "started_utc": "2026-12-02T02:44:39+00:00",
+  "git": {
+    "commit": "896825b935687e496d0e33e3f61975e23094571d",
+    "dirty": false
+  },
+  "python": "3.13.18",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "h5py": "3.16.0",
+    "PyYAML": "6.0.4",
+    "mediapipe": "1.2.3",
+    "opencv-contrib-python": "5.1.0.95"
+  },
+  "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+  "ffprobe": "ffprobe version 6.1.1-3ubuntu5 Copyright (c) 2007-2023 the FFmpeg developers",
+  "hardware": {
+    "platform": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_count": 4,
+    "memory_bytes": 16868556800,
+    "gpus": []
+  },
+  "inputs": [
+    "20261122_ubfc_baseline_s0/metrics.json",
+    "20261125_phase4_analysis/analysis.json",
+    "20261201_phase5_analysis/analysis.json"
+  ]
+}
