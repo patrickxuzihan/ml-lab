@@ -7,6 +7,7 @@ on:
     branches: [main]
     paths:
       - "camera-breathing/demo/**"
+      - "camera-breathing/scripts/fetch_demo_assets.sh"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -28,6 +29,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      # MediaPipe is served from the site itself, so the demo needs no third-party CDN.
+      - name: Add MediaPipe to the site
+        run: bash camera-breathing/scripts/fetch_demo_assets.sh camera-breathing/demo/mediapipe
       - uses: actions/upload-pages-artifact@v3
         with:
           path: camera-breathing/demo

@@ -94,7 +94,11 @@ GUIDE 第 4.6 节的可选扩展，按第 2 节的要求做成纯前端、放在
 
 **部署**：`.github/workflows/pages.yml` 在 main 上的 `camera-breathing/demo/` 有改动时，把这个文件夹发布到 GitHub Pages。第一次要在仓库的 Settings → Pages 里把 Source 设成 GitHub Actions。
 
-**隐私**：所有计算都在浏览器的标签页里完成，视频不上传、不录制、不保存；页面只从公开服务器下载代码和 MediaPipe 的模型。
+**MediaPipe 放在本站**：最初页面从 jsDelivr 加载 MediaPipe 程序、从 storage.googleapis.com 加载 pose 模型。我第一次打开时页面一直停在加载模型：在连不上这两个网站的网络里（国内不开 VPN 时很常见），请求会一直挂着，不会报错。现在部署时由 `scripts/fetch_demo_assets.sh` 下载 `@mediapipe/tasks-vision` 0.10.14 和 `pose_landmarker_full.task`，核对 SHA-256 后放进网站的 `mediapipe/` 目录，页面优先从本站加载；本站没有这些文件时（比如在本地直接打开）才退回公开 CDN。这些文件都超过 5 MB，只在部署时下载，不进 git。
+
+**许可**：MediaPipe 的程序包和 pose 模型都是 Apache License 2.0（程序包见 npm 上的 `package.json`，模型见它的模型卡 BlazePose GHUM 3D），允许转发，但要附上许可证。许可证全文和说明在 `demo/third_party/`，页面底部有链接。
+
+**隐私**：所有计算都在浏览器的标签页里完成，视频不上传、不录制、不保存；页面的代码和 MediaPipe 模型都从本站下载，不向任何地方发送数据。
 
 ## 6. 没有做的
 

@@ -37,3 +37,6 @@ wandb/
 *.pt
 *.pth
 *.ckpt
+
+# MediaPipe files of the live demo: downloaded at deploy time (camera-breathing/scripts/fetch_demo_assets.sh)
+camera-breathing/demo/mediapipe/

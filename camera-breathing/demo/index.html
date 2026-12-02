@@ -90,8 +90,8 @@
   </p>
   <p class="privacy">
     <strong>Privacy.</strong> Everything runs inside this tab. The video is never uploaded,
-    recorded or stored, and the compressed copy is made on your device. The page only downloads
-    code and the MediaPipe pose model from public servers.
+    recorded or stored, and the compressed copy is made on your device. The page downloads its
+    code and the MediaPipe pose model from this site; nothing is sent anywhere.
   </p>
 
   <div class="controls">
@@ -178,6 +178,10 @@
     <li>Compression: WebCodecs encodes each processed frame (H.264, or VP8 where H.264 is missing) at
       the chosen bitrate, decodes it, and measures the decoded frame in the same regions.</li>
   </ul>
+  <p class="sub">
+    Pose landmarks: <a href="https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker">MediaPipe</a>
+    by Google, Apache License 2.0 (<a href="third_party/NOTICE.md">notice</a>).
+  </p>
 </main>
 <script type="module" src="app.js"></script>
 </body>
