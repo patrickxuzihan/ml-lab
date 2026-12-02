@@ -18,6 +18,7 @@ const HISTORY_S = 40; // a little more than the longest window
 const MAX_GAP_S = 1; // a longer pause (hidden tab, stalled camera) restarts the measurement
 const KEYFRAME_EVERY = 250; // frames between keyframes, the x264 default
 const UPDATE_MS = 500;
+const MODEL_TIMEOUT_S = 60;
 const CODECS = [
   { name: "H.264", codec: "avc1.42001f", extra: { avc: { format: "annexb" } } },
   { name: "VP8", codec: "vp8", extra: {} },
@@ -256,9 +257,10 @@ function boxParam(name) {
 }
 
 let landmarker = null;
+let loading = null; // the download in progress, shared by retries
 
-async function poseLandmarker() {
-  if (!landmarker) {
+function poseLandmarker() {
+  loading ??= (async () => {
     const { FilesetResolver, PoseLandmarker } = await import(`${MEDIAPIPE}/vision_bundle.mjs`);
     const files = await FilesetResolver.forVisionTasks(`${MEDIAPIPE}/wasm`);
     landmarker = await PoseLandmarker.createFromOptions(files, {
@@ -266,8 +268,20 @@ async function poseLandmarker() {
       runningMode: "IMAGE",
       numPoses: 1,
     });
-  }
-  return landmarker;
+    return landmarker;
+  })().catch((e) => {
+    loading = null; // let "Find regions again" start a new download
+    throw e;
+  });
+  return loading;
+}
+
+function withTimeout(promise, seconds) {
+  let timer;
+  const timeout = new Promise((_, reject) => {
+    timer = setTimeout(() => reject(new Error(`no answer after ${seconds} s`)), seconds * 1000);
+  });
+  return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
 }
 
 function landmarks(canvas) {
@@ -368,18 +382,20 @@ const state = {
   video: null,
 };
 
+// The compressed copy is shown from the start; it is measured once the regions are known.
 const compressor = new Compressor((frame) => {
   decodedCtx.drawImage(frame, 0, 0, W, H);
   const t = frame.timestamp / 1e6;
   frame.close();
-  if (state.phase !== "measuring") return;
-  state.comp.push(t, decodedCtx.getImageData(0, 0, W, H).data, state.regions);
+  const measuring = state.phase === "measuring";
+  if (measuring) state.comp.push(t, decodedCtx.getImageData(0, 0, W, H).data, state.regions);
   viewComp.drawImage(decoded, 0, 0);
-  drawBoxes(viewComp, state.regions);
+  if (measuring) drawBoxes(viewComp, state.regions);
 });
 
-function setStatus(text) {
+function setStatus(text, kind = "info") {
   $("status").textContent = text;
+  $("status").dataset.kind = kind;
 }
 
 function startMeasuring() {
@@ -407,11 +423,15 @@ async function locate() {
     return;
   }
   state.phase = "idle";
-  setStatus("Loading the pose model…");
+  setStatus("Downloading the pose model (first visit only; this can take a while on a slow connection)…");
   try {
-    await poseLandmarker();
+    await withTimeout(poseLandmarker(), MODEL_TIMEOUT_S);
   } catch (e) {
-    setStatus(`Could not load the pose model (${e.message}). Check the connection and reload.`);
+    setStatus(
+      `Could not load the pose model from cdn.jsdelivr.net and storage.googleapis.com (${e.message}). ` +
+        "Check that these sites are reachable, then press “Find regions again”.",
+      "error",
+    );
     return;
   }
   state.samples = [];
@@ -423,7 +443,13 @@ async function locate() {
 function samplePose(t) {
   if (t - state.lastSample < 1 / REGIONS.sampleFps) return;
   state.lastSample = t;
-  state.samples.push(landmarks(work));
+  try {
+    state.samples.push(landmarks(work));
+  } catch (e) {
+    state.phase = "idle";
+    setStatus(`Pose detection failed (${e.message}). Press “Find regions again” to retry.`, "error");
+    return;
+  }
   const left = Math.ceil(LOCATE_S - (t - state.locateStart));
   setStatus(`Finding face and shoulders… ${Math.max(0, left)} s (keep both shoulders in view)`);
   if (t - state.locateStart >= LOCATE_S) {
@@ -438,20 +464,23 @@ function onFrame() {
   // Centre crop to 4:3, scaled to the processing size.
   const vw = video.videoWidth;
   const vh = video.videoHeight;
-  if (vw && vh) {
-    const scale = Math.min(vw / W, vh / H);
-    const sw = W * scale;
-    const sh = H * scale;
-    workCtx.drawImage(video, (vw - sw) / 2, (vh - sh) / 2, sw, sh, 0, 0, W, H);
-    if (state.phase === "locating") samplePose(t);
-    if (state.phase === "measuring") {
-      state.raw.push(t, workCtx.getImageData(0, 0, W, H).data, state.regions);
+  try {
+    if (vw && vh) {
+      const scale = Math.min(vw / W, vh / H);
+      const sw = W * scale;
+      const sh = H * scale;
+      workCtx.drawImage(video, (vw - sw) / 2, (vh - sh) / 2, sw, sh, 0, 0, W, H);
+      if (state.phase === "locating") samplePose(t);
+      if (state.phase === "measuring") state.raw.push(t, workCtx.getImageData(0, 0, W, H).data, state.regions);
       compressor.encode(work, t);
+      viewRaw.drawImage(work, 0, 0);
+      if (state.phase === "measuring") drawBoxes(viewRaw, state.regions);
     }
-    viewRaw.drawImage(work, 0, 0);
-    if (state.phase === "measuring") drawBoxes(viewRaw, state.regions);
+  } catch (e) {
+    setStatus(`Error while processing the video: ${e.message}`, "error");
+  } finally {
+    nextFrame(); // keep the loop alive whatever happened in this frame
   }
-  nextFrame();
 }
 
 function nextFrame() {
