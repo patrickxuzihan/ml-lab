@@ -173,6 +173,19 @@ def test_scripts_end_to_end(tmp_path, monkeypatch):
     assert "## Over seeds" in (final_run / "summary.md").read_text()
     assert train_script.main(final_args) == 0  # complete: nothing is trained again
 
+    # An unfinished final run is refused before anything is evaluated.
+    items = final_run / "items.jsonl"
+    complete = items.read_text()
+    items.write_text("\n".join(complete.splitlines()[:-1]) + "\n")
+    early = ["--final-run", "20261126_scamps_deep-final_s0", "--dataset", "scamps"]
+    early += ["--classic-run", "20261126_scamps_face-ladders_s0"]
+    early += ["--run-id", "20261126_scamps_deep-early_s0", "--checkpoint-root", str(ckpt)]
+    early += common[2:]
+    with pytest.raises(SystemExit, match="is not finished"):
+        eval_script.main(early)
+    assert not (results / "20261126_scamps_deep-early_s0").exists()
+    items.write_text(complete)
+
     # Evaluation on the SCAMPS-style test video.
     argv = ["--final-run", "20261126_scamps_deep-final_s0", "--checkpoint-root", str(ckpt)]
     argv += ["--data-root", str(data_root), "--work-dir", str(work), *common[2:]]
