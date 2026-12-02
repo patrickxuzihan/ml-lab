@@ -15,7 +15,8 @@ On top of the runs' own summaries it computes:
   cluster-bootstrap CIs, and again without the subjects whose face-only crop cuts the face
   box (the crop ends above the mouth; notes/05-improvement.md section 6);
 - the training curves and best epochs of the final models, and the GPUs each run used;
-- how many face-only crops cut the face box in each split.
+- how many face-only crops cut the face box in each split;
+- the final models trained for 60 epochs instead of 30, next to the 30-epoch ones.
 
   python analysis/deep_analysis.py
 """
@@ -45,6 +46,12 @@ RUNS = {
     "final": "20261128_scamps_deep-final_s0",
     "eval_scamps": "20261128_scamps_deep-eval_s0",
     "eval_ubfc": "20261128_ubfc_deep-eval_s0",
+    # The same final stage trained for 60 epochs, and its evaluation. The first evaluation of
+    # the 60-epoch models started before they were all trained and is incomplete; it is only
+    # described, not used.
+    "final_long": "20261202_scamps_deep-final-long_s0",
+    "eval_scamps_long": "20261203_scamps_deep-eval-long_s0",
+    "eval_scamps_long_incomplete": "20261202_scamps_deep-eval-long_s0",
 }
 OUT_ID = "20261201_phase5_analysis"
 SERIES = ("M4", "M2", "A", "B")  # categorical slots 1-4, in this order
@@ -114,9 +121,9 @@ def face_cut(regions: dict, crop: list) -> bool:
 # Analysis
 
 
-def scamps_section() -> dict:
+def scamps_section(eval_key: str = "eval_scamps") -> dict:
     ev, classic, full = (
-        metrics_json("eval_scamps"),
+        metrics_json(eval_key),
         metrics_json("face_scamps"),
         metrics_json("full_scamps"),
     )
@@ -183,18 +190,29 @@ def ubfc_section(protocol_eval: dict, protocol_classic: dict) -> dict:
     return result
 
 
-def training_section() -> dict:
-    def records(key):
-        return [r for r in run(key).records() if r["status"] == "ok"]
+def _records(key: str) -> list[dict]:
+    return [r for r in run(key).records() if r["status"] == "ok"]
 
+
+def _sessions(key: str) -> list[dict]:
+    manifest = json.loads((run(key).path / "manifest.json").read_text())
+    return [
+        {"started_utc": s["started_utc"], "device": s.get("device")} for s in manifest["sessions"]
+    ]
+
+
+def training_section(final_key: str = "final") -> dict:
+    """Best epochs, validation results, training curves and time of a final run (and, for the
+    30-epoch run, the tune run it came from)."""
+    records = _records
     tune = [{k: r[k] for k in ("id", "variant", "width", "lr", "best_epoch", "best_val_loss",
                                "best_val_success_rate", "parameters")}
             for r in records("tune")]  # fmt: skip
-    final = records("final")
+    final = records(final_key)
     out = {
         "tune": tune,
         "chosen": metrics_json("tune").get("best"),
-        "epochs": run("final").saved_config()["train"]["train"]["epochs"],
+        "epochs": run(final_key).saved_config()["train"]["train"]["epochs"],
         "final": [],
         "curves": {},
     }
@@ -214,16 +232,38 @@ def training_section() -> dict:
         out[f"final_{v}"] = {
             "best_epochs": sorted(f["best_epoch"] for f in rows),
             "val_success_rate": [f["best_val_success_rate"] for f in rows],
+            "val_loss": [f["best_val_loss"] for f in rows],
         }
     minutes = [f["minutes"] for f in out["final"]]
     out["final_minutes"] = {"median": float(np.median(minutes)), "total": float(np.sum(minutes))}
     tune_minutes = [sum(h[4] for h in r["history"]) / 60 for r in records("tune")]
     out["tune_minutes_total"] = float(np.sum(tune_minutes))
-    out["devices"] = {
-        key: [{"started_utc": s["started_utc"], "device": s.get("device")}
-              for s in json.loads((run(key).path / "manifest.json").read_text())["sessions"]]
-        for key in ("tune", "final", "eval_scamps", "eval_ubfc")
-    }  # fmt: skip
+    keys = ("tune", "final", "eval_scamps", "eval_ubfc") if final_key == "final" else (
+        final_key, "eval_scamps_long", "eval_scamps_long_incomplete")  # fmt: skip
+    out["devices"] = {key: _sessions(key) for key in keys}
+    return out
+
+
+def incomplete_evaluation() -> dict:
+    """What the incomplete first evaluation of the 60-epoch models covered."""
+    key = "eval_scamps_long_incomplete"
+    records = [r for r in run(key).records() if r["status"] == "ok"]
+    return {"models": run(key).saved_config()["models"],
+            "videos": len({r["video"] for r in records}), "records": len(records)}  # fmt: skip
+
+
+def epochs_comparison(short: dict, long: dict) -> dict:
+    """Per setting, the success rates and paired differences of the 30- and 60-epoch models."""
+    out = {}
+    for setting, row in short["rows"].items():
+        other = long["rows"][setting]
+        out[setting] = {
+            "M4": row["M4"]["success_rate"],
+            "A30": row["A"]["success_rate"], "A60": other["A"]["success_rate"],
+            "B30": row["B"]["success_rate"], "B60": other["B"]["success_rate"],
+            "B-M4_30": row["paired"].get("B-M4"), "B-M4_60": other["paired"].get("B-M4"),
+            "B-A_30": row["paired"].get("B-A"), "B-A_60": other["paired"].get("B-A"),
+        }  # fmt: skip
     return out
 
 
@@ -249,11 +289,16 @@ def crops_section() -> dict:
 def analyse() -> dict:
     protocol_eval = run("eval_ubfc").saved_config()["protocol"]
     protocol_classic = run("face_ubfc").saved_config()["protocol"]
+    scamps, scamps_60 = scamps_section(), scamps_section("eval_scamps_long")
     return {
         "inputs": RUNS,
-        "scamps": scamps_section(),
+        "scamps": scamps,
+        "scamps_60_epochs": scamps_60,
+        "epochs_30_vs_60": epochs_comparison(scamps, scamps_60),
         "ubfc": ubfc_section(protocol_eval, protocol_classic),
         "training": training_section(),
+        "training_60_epochs": training_section("final_long"),
+        "incomplete_60_epoch_evaluation": incomplete_evaluation(),
         "crops": crops_section(),
     }
 
@@ -410,7 +455,79 @@ def tables(result: dict) -> str:
     for key in ("test", "validation", "train", "face_scamps", "face_ubfc"):
         c = cr[key]
         lines.append(f"| {key} | {c['videos']} | {c['face_cut']} | {c.get('head_still', '–')} |")
-    return "\n".join(lines) + "\n"
+    return "\n".join(lines + epochs_tables(result)) + "\n"
+
+
+def epochs_tables(result: dict) -> list[str]:
+    """The 60-epoch models: test-set results, the comparison with 30 epochs, training."""
+    sc, cmp_, tr = (
+        result["scamps_60_epochs"],
+        result["epochs_30_vs_60"],
+        result["training_60_epochs"],
+    )
+    lines = [
+        "",
+        f"## SCAMPS test set, 60-epoch models ({sc['videos']} videos): success rate (%)",
+        "",
+        "| Setting | M2 | M4 | A | B | B − A (pp) | up / down | B − M4 (pp) | up / down |",
+        "|---|---|---|---|---|---|---|---|---|",
+    ]
+    for s, row in sc["rows"].items():
+        cols = [_pct(row[m]["success_rate"]) for m in ("M2", "M4", "A", "B")]
+        for comp in ("B-A", "B-M4"):
+            d = row["paired"].get(comp)
+            cols += (
+                ["–", "–"]
+                if d is None
+                else [_pct(d["delta"]), f"{d['significant_up']} / {d['significant_down']}"]
+            )
+        lines.append(f"| {s} | " + " | ".join(cols) + " |")
+    lines += ["", "## SCAMPS test set, 60-epoch models: MAE (bpm)", "",
+              "| Setting | M4 | A | B |", "|---|---|---|---|"]  # fmt: skip
+    for s, row in sc["rows"].items():
+        lines.append(f"| {s} | {_num(row['M4']['mae'])} | {_num(row['A']['mae'])} "
+                     f"| {_num(row['B']['mae'])} |")  # fmt: skip
+    lines += [
+        "",
+        "## 30 vs 60 epochs on the SCAMPS test set: success rate (%) and B − M4 (pp)",
+        "",
+        "| Setting | M4 | A 30 | A 60 | B 30 | B 60 | B − M4, 30 (up / down) "
+        "| B − M4, 60 (up / down) |",
+        "|---|---|---|---|---|---|---|---|",
+    ]
+    for s, c in cmp_.items():
+        diffs = []
+        for key in ("B-M4_30", "B-M4_60"):
+            d = c[key]
+            if d is None:
+                diffs.append("–")
+            else:
+                ups = f"{d['significant_up']} / {d['significant_down']}"
+                diffs.append(f"{_pct(d['delta'])} ({ups})")
+        rates = " | ".join(_pct(c[k]) for k in ("M4", "A30", "A60", "B30", "B60"))
+        lines.append(f"| {s} | {rates} | {diffs[0]} | {diffs[1]} |")
+    lines += ["", "## Training, 60 epochs", ""]
+    for v in ("A", "B"):
+        f = tr[f"final_{v}"]
+        rates = [100 * r for r in f["val_success_rate"]]
+        lines.append(
+            f"- Final {v}: best epochs {f['best_epochs']}; validation success "
+            f"{np.mean(rates):.1f} [{min(rates):.1f}, {max(rates):.1f}] %; validation loss "
+            f"{min(f['val_loss']):.4f}–{max(f['val_loss']):.4f}."
+        )
+    lines.append(f"- Minutes per model: median {tr['final_minutes']['median']:.0f}; total "
+                 f"{tr['final_minutes']['total']:.0f}.")  # fmt: skip
+    for key, sessions in tr["devices"].items():
+        lines.append(
+            f"- {key}: " + "; ".join(f"{x['started_utc']} {x['device']}" for x in sessions)
+        )
+    inc = result["incomplete_60_epoch_evaluation"]
+    lines.append(
+        f"- `{RUNS['eval_scamps_long_incomplete']}` (not used): started before training "
+        f"finished; models {', '.join(inc['models'])}; {inc['videos']} videos, "
+        f"{inc['records']} records."
+    )
+    return lines
 
 
 # ---------------------------------------------------------------------------------------
@@ -470,7 +587,7 @@ def plot_rungs(cells_by_setting: dict, title: str, ylabel: str, note: str, path:
     plt.close(fig)
 
 
-def plot_training(curves: dict, final: list[dict], path: Path) -> None:
+def plot_training(curves: dict, final: list[dict], path: Path, title: str) -> None:
     import matplotlib
 
     matplotlib.use("Agg")
@@ -497,8 +614,7 @@ def plot_training(curves: dict, final: list[dict], path: Path) -> None:
     handles, labels = axes[0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="upper center", ncol=2, frameon=False, fontsize=8.5,
                bbox_to_anchor=(0.5, 1.02))  # fmt: skip
-    fig.suptitle("Final models, five seeds each: validation over training", fontsize=11,
-                 color=TEXT, y=1.1)  # fmt: skip
+    fig.suptitle(title, fontsize=11, color=TEXT, y=1.1)  # fmt: skip
     note = "Marker: the epoch kept (lowest validation loss). Validation: all versions of every "
     note += "validation video."
     fig.text(0.5, -0.05, note, ha="center", fontsize=8, color=TEXT_2)
@@ -529,7 +645,20 @@ def figures(result: dict, out: Path) -> list[str]:
         fig_dir / "ubfc_agreement.png",
     )
     plot_training(result["training"]["curves"], result["training"]["final"],
-                  fig_dir / "training_curves.png")  # fmt: skip
+                  fig_dir / "training_curves.png",
+                  "Final models, 30 epochs, five seeds each: validation over training")  # fmt: skip
+    sc60 = result["scamps_60_epochs"]
+    plot_rungs(
+        {s: {m: r[m]["success_rate"] for m in SERIES} for s, r in sc60["rows"].items()},
+        f"SCAMPS test set ({sc60['videos']} face-only videos), models trained for 60 epochs",
+        "Success rate (%)",
+        "Where M4, A and B all reach 100% their lines overlap. Shaded: 95% CI for M2 and M4 "
+        "(cluster bootstrap over videos); min–max over five seeds for A and B.",
+        fig_dir / "scamps_success_60_epochs.png",
+    )
+    tr60 = result["training_60_epochs"]
+    plot_training(tr60["curves"], tr60["final"], fig_dir / "training_curves_60_epochs.png",
+                  "Final models, 60 epochs, five seeds each: validation over training")  # fmt: skip
     return sorted(p.name for p in fig_dir.glob("*.png"))
 
 
