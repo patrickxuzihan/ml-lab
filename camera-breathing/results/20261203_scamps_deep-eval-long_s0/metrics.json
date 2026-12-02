@@ -1,0 +1,1717 @@
+{
+  "videos": 99,
+  "models": [
+    "A0",
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "B0",
+    "B1",
+    "B2",
+    "B3",
+    "B4"
+  ],
+  "settings": {
+    "source": {
+      "metrics": {
+        "M2": {
+          "success_rate": 0.7070707070707071,
+          "mae": 3.3644848484848486
+        },
+        "M4": {
+          "success_rate": 1.0,
+          "mae": 0.0593535353535354
+        },
+        "A": {
+          "success_rate": {
+            "mean": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "mae": {
+            "mean": 0.06658383838383841,
+            "min": 0.06016161616161625,
+            "max": 0.06996969696969683
+          }
+        },
+        "B": {
+          "success_rate": {
+            "mean": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "mae": {
+            "mean": 0.06494141414141427,
+            "min": 0.057939393939394214,
+            "max": 0.06979797979797986
+          }
+        }
+      },
+      "paired_success_rate": {
+        "B-A": {
+          "delta": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "significant_up": 0,
+          "significant_down": 0,
+          "models": 5
+        },
+        "B-M4": {
+          "delta": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "significant_up": 0,
+          "significant_down": 0,
+          "models": 5
+        },
+        "B-M2": {
+          "delta": {
+            "mean": 0.29292929292929293,
+            "min": 0.29292929292929293,
+            "max": 0.29292929292929293
+          },
+          "significant_up": 5,
+          "significant_down": 0,
+          "models": 5
+        }
+      }
+    },
+    "x264_crf0": {
+      "metrics": {
+        "M2": {
+          "success_rate": 0.7272727272727273,
+          "mae": 2.917020202020202
+        },
+        "M4": {
+          "success_rate": 1.0,
+          "mae": 0.059535353535353455
+        },
+        "A": {
+          "success_rate": {
+            "mean": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "mae": {
+            "mean": 0.06590707070707065,
+            "min": 0.06127272727272737,
+            "max": 0.07063636363636372
+          }
+        },
+        "B": {
+          "success_rate": {
+            "mean": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "mae": {
+            "mean": 0.06274141414141421,
+            "min": 0.05695959595959604,
+            "max": 0.06771717171717187
+          }
+        }
+      },
+      "paired_success_rate": {
+        "B-A": {
+          "delta": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "significant_up": 0,
+          "significant_down": 0,
+          "models": 5
+        },
+        "B-M4": {
+          "delta": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "significant_up": 0,
+          "significant_down": 0,
+          "models": 5
+        },
+        "B-M2": {
+          "delta": {
+            "mean": 0.2727272727272727,
+            "min": 0.2727272727272727,
+            "max": 0.2727272727272727
+          },
+          "significant_up": 5,
+          "significant_down": 0,
+          "models": 5
+        }
+      }
+    },
+    "x264_crf18": {
+      "metrics": {
+        "M2": {
+          "success_rate": 0.42424242424242425,
+          "mae": 4.36230303030303
+        },
+        "M4": {
+          "success_rate": 1.0,
+          "mae": 0.05920202020202019
+        },
+        "A": {
+          "success_rate": {
+            "mean": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "mae": {
+            "mean": 0.06780606060606068,
+            "min": 0.059878787878787997,
+            "max": 0.07640404040404056
+          }
+        },
+        "B": {
+          "success_rate": {
+            "mean": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "mae": {
+            "mean": 0.06795555555555567,
+            "min": 0.061363636363636544,
+            "max": 0.07173737373737381
+          }
+        }
+      },
+      "paired_success_rate": {
+        "B-A": {
+          "delta": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "significant_up": 0,
+          "significant_down": 0,
+          "models": 5
+        },
+        "B-M4": {
+          "delta": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "significant_up": 0,
+          "significant_down": 0,
+          "models": 5
+        },
+        "B-M2": {
+          "delta": {
+            "mean": 0.5757575757575757,
+            "min": 0.5757575757575757,
+            "max": 0.5757575757575757
+          },
+          "significant_up": 5,
+          "significant_down": 0,
+          "models": 5
+        }
+      }
+    },
+    "x264_crf23": {
+      "metrics": {
+        "M2": {
+          "success_rate": 0.45454545454545453,
+          "mae": 4.303484848484848
+        },
+        "M4": {
+          "success_rate": 1.0,
+          "mae": 0.0565353535353534
+        },
+        "A": {
+          "success_rate": {
+            "mean": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "mae": {
+            "mean": 0.07396767676767682,
+            "min": 0.068989898989899,
+            "max": 0.07848484848484863
+          }
+        },
+        "B": {
+          "success_rate": {
+            "mean": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "mae": {
+            "mean": 0.07218989898989898,
+            "min": 0.06947474747474751,
+            "max": 0.0766868686868687
+          }
+        }
+      },
+      "paired_success_rate": {
+        "B-A": {
+          "delta": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "significant_up": 0,
+          "significant_down": 0,
+          "models": 5
+        },
+        "B-M4": {
+          "delta": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "significant_up": 0,
+          "significant_down": 0,
+          "models": 5
+        },
+        "B-M2": {
+          "delta": {
+            "mean": 0.5454545454545454,
+            "min": 0.5454545454545454,
+            "max": 0.5454545454545454
+          },
+          "significant_up": 5,
+          "significant_down": 0,
+          "models": 5
+        }
+      }
+    },
+    "x264_crf28": {
+      "metrics": {
+        "M2": {
+          "success_rate": 0.37373737373737376,
+          "mae": 5.123353535353536
+        },
+        "M4": {
+          "success_rate": 1.0,
+          "mae": 0.05839393939393931
+        },
+        "A": {
+          "success_rate": {
+            "mean": 0.997979797979798,
+            "min": 0.98989898989899,
+            "max": 1.0
+          },
+          "mae": {
+            "mean": 0.10103232323232322,
+            "min": 0.09434343434343427,
+            "max": 0.11981818181818175
+          }
+        },
+        "B": {
+          "success_rate": {
+            "mean": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "mae": {
+            "mean": 0.07750909090909097,
+            "min": 0.07385858585858585,
+            "max": 0.07931313131313139
+          }
+        }
+      },
+      "paired_success_rate": {
+        "B-A": {
+          "delta": {
+            "mean": 0.002020202020202011,
+            "min": 0.0,
+            "max": 0.010101010101010055
+          },
+          "significant_up": 0,
+          "significant_down": 0,
+          "models": 5
+        },
+        "B-M4": {
+          "delta": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "significant_up": 0,
+          "significant_down": 0,
+          "models": 5
+        },
+        "B-M2": {
+          "delta": {
+            "mean": 0.6262626262626263,
+            "min": 0.6262626262626263,
+            "max": 0.6262626262626263
+          },
+          "significant_up": 5,
+          "significant_down": 0,
+          "models": 5
+        }
+      }
+    },
+    "x264_crf33": {
+      "metrics": {
+        "M2": {
+          "success_rate": 0.41414141414141414,
+          "mae": 5.566868686868687
+        },
+        "M4": {
+          "success_rate": 1.0,
+          "mae": 0.06382828282828279
+        },
+        "A": {
+          "success_rate": {
+            "mean": 0.9555555555555555,
+            "min": 0.9393939393939394,
+            "max": 1.0
+          },
+          "mae": {
+            "mean": 0.511529292929293,
+            "min": 0.131222222222222,
+            "max": 0.8031212121212122
+          }
+        },
+        "B": {
+          "success_rate": {
+            "mean": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "mae": {
+            "mean": 0.08555959595959603,
+            "min": 0.07915151515151532,
+            "max": 0.09154545454545449
+          }
+        }
+      },
+      "paired_success_rate": {
+        "B-A": {
+          "delta": {
+            "mean": 0.04444444444444442,
+            "min": 0.0,
+            "max": 0.06060606060606055
+          },
+          "significant_up": 4,
+          "significant_down": 0,
+          "models": 5
+        },
+        "B-M4": {
+          "delta": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "significant_up": 0,
+          "significant_down": 0,
+          "models": 5
+        },
+        "B-M2": {
+          "delta": {
+            "mean": 0.5858585858585859,
+            "min": 0.5858585858585859,
+            "max": 0.5858585858585859
+          },
+          "significant_up": 5,
+          "significant_down": 0,
+          "models": 5
+        }
+      }
+    },
+    "x264_crf38": {
+      "metrics": {
+        "M2": {
+          "success_rate": 0.48484848484848486,
+          "mae": 4.529393939393938
+        },
+        "M4": {
+          "success_rate": 1.0,
+          "mae": 0.08426262626262637
+        },
+        "A": {
+          "success_rate": {
+            "mean": 0.7595959595959596,
+            "min": 0.6767676767676768,
+            "max": 0.9191919191919192
+          },
+          "mae": {
+            "mean": 2.308171717171717,
+            "min": 0.8740101010101011,
+            "max": 3.3339494949494943
+          }
+        },
+        "B": {
+          "success_rate": {
+            "mean": 0.997979797979798,
+            "min": 0.98989898989899,
+            "max": 1.0
+          },
+          "mae": {
+            "mean": 0.12095555555555557,
+            "min": 0.11092929292929285,
+            "max": 0.1308383838383839
+          }
+        }
+      },
+      "paired_success_rate": {
+        "B-A": {
+          "delta": {
+            "mean": 0.23838383838383842,
+            "min": 0.08080808080808077,
+            "max": 0.3232323232323232
+          },
+          "significant_up": 5,
+          "significant_down": 0,
+          "models": 5
+        },
+        "B-M4": {
+          "delta": {
+            "mean": -0.002020202020202011,
+            "min": -0.010101010101010055,
+            "max": 0.0
+          },
+          "significant_up": 0,
+          "significant_down": 0,
+          "models": 5
+        },
+        "B-M2": {
+          "delta": {
+            "mean": 0.5131313131313131,
+            "min": 0.5050505050505051,
+            "max": 0.5151515151515151
+          },
+          "significant_up": 5,
+          "significant_down": 0,
+          "models": 5
+        }
+      }
+    },
+    "x264_crf43": {
+      "metrics": {
+        "M2": {
+          "success_rate": 0.5151515151515151,
+          "mae": 3.8289062499999997
+        },
+        "M4": {
+          "success_rate": 0.9595959595959596,
+          "mae": 0.38613131313131305
+        },
+        "A": {
+          "success_rate": {
+            "mean": 0.4303030303030303,
+            "min": 0.35353535353535354,
+            "max": 0.6464646464646465
+          },
+          "mae": {
+            "mean": 5.1666444444444455,
+            "min": 3.763363636363636,
+            "max": 6.020333333333332
+          }
+        },
+        "B": {
+          "success_rate": {
+            "mean": 0.9454545454545455,
+            "min": 0.9393939393939394,
+            "max": 0.9494949494949495
+          },
+          "mae": {
+            "mean": 0.5287737373737373,
+            "min": 0.4209393939393941,
+            "max": 0.6305151515151516
+          }
+        }
+      },
+      "paired_success_rate": {
+        "B-A": {
+          "delta": {
+            "mean": 0.5151515151515151,
+            "min": 0.303030303030303,
+            "max": 0.5858585858585859
+          },
+          "significant_up": 5,
+          "significant_down": 0,
+          "models": 5
+        },
+        "B-M4": {
+          "delta": {
+            "mean": -0.014141414141414076,
+            "min": -0.02020202020202011,
+            "max": -0.010101010101010055
+          },
+          "significant_up": 0,
+          "significant_down": 0,
+          "models": 5
+        },
+        "B-M2": {
+          "delta": {
+            "mean": 0.43030303030303035,
+            "min": 0.4242424242424243,
+            "max": 0.43434343434343436
+          },
+          "significant_up": 5,
+          "significant_down": 0,
+          "models": 5
+        }
+      }
+    },
+    "x265_crf0": {
+      "metrics": {
+        "M2": {
+          "success_rate": 0.7070707070707071,
+          "mae": 2.8147373737373744
+        },
+        "M4": {
+          "success_rate": 1.0,
+          "mae": 0.059666666666666604
+        },
+        "A": {
+          "success_rate": {
+            "mean": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "mae": {
+            "mean": 0.06620808080808085,
+            "min": 0.05995959595959609,
+            "max": 0.06921212121212142
+          }
+        },
+        "B": {
+          "success_rate": {
+            "mean": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "mae": {
+            "mean": 0.06457777777777785,
+            "min": 0.05991919191919201,
+            "max": 0.06913131313131317
+          }
+        }
+      },
+      "paired_success_rate": {
+        "B-A": {
+          "delta": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "significant_up": 0,
+          "significant_down": 0,
+          "models": 5
+        },
+        "B-M4": {
+          "delta": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "significant_up": 0,
+          "significant_down": 0,
+          "models": 5
+        },
+        "B-M2": {
+          "delta": {
+            "mean": 0.29292929292929293,
+            "min": 0.29292929292929293,
+            "max": 0.29292929292929293
+          },
+          "significant_up": 5,
+          "significant_down": 0,
+          "models": 5
+        }
+      }
+    },
+    "x265_crf18": {
+      "metrics": {
+        "M2": {
+          "success_rate": 0.494949494949495,
+          "mae": 4.352989898989899
+        },
+        "M4": {
+          "success_rate": 1.0,
+          "mae": 0.055848484848484606
+        },
+        "A": {
+          "success_rate": {
+            "mean": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "mae": {
+            "mean": 0.06781818181818178,
+            "min": 0.056505050505050516,
+            "max": 0.07882828282828276
+          }
+        },
+        "B": {
+          "success_rate": {
+            "mean": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "mae": {
+            "mean": 0.0672787878787879,
+            "min": 0.06221212121212124,
+            "max": 0.072939393939394
+          }
+        }
+      },
+      "paired_success_rate": {
+        "B-A": {
+          "delta": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "significant_up": 0,
+          "significant_down": 0,
+          "models": 5
+        },
+        "B-M4": {
+          "delta": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "significant_up": 0,
+          "significant_down": 0,
+          "models": 5
+        },
+        "B-M2": {
+          "delta": {
+            "mean": 0.505050505050505,
+            "min": 0.505050505050505,
+            "max": 0.505050505050505
+          },
+          "significant_up": 5,
+          "significant_down": 0,
+          "models": 5
+        }
+      }
+    },
+    "x265_crf23": {
+      "metrics": {
+        "M2": {
+          "success_rate": 0.3434343434343434,
+          "mae": 5.060131313131312
+        },
+        "M4": {
+          "success_rate": 1.0,
+          "mae": 0.052737373737373756
+        },
+        "A": {
+          "success_rate": {
+            "mean": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "mae": {
+            "mean": 0.06770101010101008,
+            "min": 0.06386868686868682,
+            "max": 0.07240404040404037
+          }
+        },
+        "B": {
+          "success_rate": {
+            "mean": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "mae": {
+            "mean": 0.06674747474747478,
+            "min": 0.06274747474747483,
+            "max": 0.07469696969696976
+          }
+        }
+      },
+      "paired_success_rate": {
+        "B-A": {
+          "delta": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "significant_up": 0,
+          "significant_down": 0,
+          "models": 5
+        },
+        "B-M4": {
+          "delta": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "significant_up": 0,
+          "significant_down": 0,
+          "models": 5
+        },
+        "B-M2": {
+          "delta": {
+            "mean": 0.6565656565656566,
+            "min": 0.6565656565656566,
+            "max": 0.6565656565656566
+          },
+          "significant_up": 5,
+          "significant_down": 0,
+          "models": 5
+        }
+      }
+    },
+    "x265_crf28": {
+      "metrics": {
+        "M2": {
+          "success_rate": 0.5252525252525253,
+          "mae": 4.0783838383838384
+        },
+        "M4": {
+          "success_rate": 1.0,
+          "mae": 0.05272727272727269
+        },
+        "A": {
+          "success_rate": {
+            "mean": 0.9858585858585858,
+            "min": 0.9696969696969697,
+            "max": 1.0
+          },
+          "mae": {
+            "mean": 0.188410101010101,
+            "min": 0.1016565656565657,
+            "max": 0.2582929292929292
+          }
+        },
+        "B": {
+          "success_rate": {
+            "mean": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "mae": {
+            "mean": 0.07744040404040406,
+            "min": 0.07488888888888894,
+            "max": 0.08073737373737369
+          }
+        }
+      },
+      "paired_success_rate": {
+        "B-A": {
+          "delta": {
+            "mean": 0.014141414141414144,
+            "min": 0.0,
+            "max": 0.030303030303030276
+          },
+          "significant_up": 0,
+          "significant_down": 0,
+          "models": 5
+        },
+        "B-M4": {
+          "delta": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "significant_up": 0,
+          "significant_down": 0,
+          "models": 5
+        },
+        "B-M2": {
+          "delta": {
+            "mean": 0.47474747474747475,
+            "min": 0.4747474747474747,
+            "max": 0.4747474747474747
+          },
+          "significant_up": 5,
+          "significant_down": 0,
+          "models": 5
+        }
+      }
+    },
+    "x265_crf33": {
+      "metrics": {
+        "M2": {
+          "success_rate": 0.6060606060606061,
+          "mae": 3.3276262626262625
+        },
+        "M4": {
+          "success_rate": 1.0,
+          "mae": 0.09917171717171712
+        },
+        "A": {
+          "success_rate": {
+            "mean": 0.8585858585858587,
+            "min": 0.8080808080808081,
+            "max": 0.9494949494949495
+          },
+          "mae": {
+            "mean": 1.1861191919191918,
+            "min": 0.5198181818181817,
+            "max": 1.5631313131313131
+          }
+        },
+        "B": {
+          "success_rate": {
+            "mean": 0.9939393939393939,
+            "min": 0.9797979797979798,
+            "max": 1.0
+          },
+          "mae": {
+            "mean": 0.13490707070707061,
+            "min": 0.10331313131313109,
+            "max": 0.1924444444444443
+          }
+        }
+      },
+      "paired_success_rate": {
+        "B-A": {
+          "delta": {
+            "mean": 0.13535353535353536,
+            "min": 0.04040404040404044,
+            "max": 0.19191919191919193
+          },
+          "significant_up": 4,
+          "significant_down": 0,
+          "models": 5
+        },
+        "B-M4": {
+          "delta": {
+            "mean": -0.006060606060606055,
+            "min": -0.02020202020202022,
+            "max": 0.0
+          },
+          "significant_up": 0,
+          "significant_down": 0,
+          "models": 5
+        },
+        "B-M2": {
+          "delta": {
+            "mean": 0.3878787878787879,
+            "min": 0.3737373737373737,
+            "max": 0.3939393939393939
+          },
+          "significant_up": 5,
+          "significant_down": 0,
+          "models": 5
+        }
+      }
+    },
+    "x265_crf38": {
+      "metrics": {
+        "M2": {
+          "success_rate": 0.5757575757575758,
+          "mae": 3.3560618556701027
+        },
+        "M4": {
+          "success_rate": 0.9292929292929293,
+          "mae": 0.5682577319587628
+        },
+        "A": {
+          "success_rate": {
+            "mean": 0.4242424242424242,
+            "min": 0.3333333333333333,
+            "max": 0.5656565656565656
+          },
+          "mae": {
+            "mean": 4.842858585858585,
+            "min": 3.842979797979797,
+            "max": 5.310060606060605
+          }
+        },
+        "B": {
+          "success_rate": {
+            "mean": 0.9212121212121213,
+            "min": 0.9090909090909091,
+            "max": 0.9393939393939394
+          },
+          "mae": {
+            "mean": 0.6631434343434344,
+            "min": 0.5684444444444445,
+            "max": 0.8193232323232323
+          }
+        }
+      },
+      "paired_success_rate": {
+        "B-A": {
+          "delta": {
+            "mean": 0.49696969696969695,
+            "min": 0.3434343434343434,
+            "max": 0.5858585858585859
+          },
+          "significant_up": 5,
+          "significant_down": 0,
+          "models": 5
+        },
+        "B-M4": {
+          "delta": {
+            "mean": -0.008080808080808067,
+            "min": -0.02020202020202022,
+            "max": 0.010101010101010166
+          },
+          "significant_up": 0,
+          "significant_down": 0,
+          "models": 5
+        },
+        "B-M2": {
+          "delta": {
+            "mean": 0.3454545454545454,
+            "min": 0.33333333333333326,
+            "max": 0.36363636363636365
+          },
+          "significant_up": 5,
+          "significant_down": 0,
+          "models": 5
+        }
+      }
+    },
+    "x265_crf43": {
+      "metrics": {
+        "M2": {
+          "success_rate": 0.30303030303030304,
+          "mae": 5.813409638554217
+        },
+        "M4": {
+          "success_rate": 0.47474747474747475,
+          "mae": 4.397522222222222
+        },
+        "A": {
+          "success_rate": {
+            "mean": 0.09898989898989899,
+            "min": 0.08080808080808081,
+            "max": 0.13131313131313133
+          },
+          "mae": {
+            "mean": 8.01090303030303,
+            "min": 7.470191919191919,
+            "max": 8.495838383838384
+          }
+        },
+        "B": {
+          "success_rate": {
+            "mean": 0.4727272727272728,
+            "min": 0.43434343434343436,
+            "max": 0.5252525252525253
+          },
+          "mae": {
+            "mean": 4.3350202020202016,
+            "min": 3.964303030303031,
+            "max": 4.739989898989899
+          }
+        }
+      },
+      "paired_success_rate": {
+        "B-A": {
+          "delta": {
+            "mean": 0.37373737373737376,
+            "min": 0.30303030303030304,
+            "max": 0.4141414141414142
+          },
+          "significant_up": 5,
+          "significant_down": 0,
+          "models": 5
+        },
+        "B-M4": {
+          "delta": {
+            "mean": -0.002020202020202011,
+            "min": -0.04040404040404039,
+            "max": 0.05050505050505055
+          },
+          "significant_up": 0,
+          "significant_down": 0,
+          "models": 5
+        },
+        "B-M2": {
+          "delta": {
+            "mean": 0.1696969696969697,
+            "min": 0.13131313131313133,
+            "max": 0.22222222222222227
+          },
+          "significant_up": 5,
+          "significant_down": 0,
+          "models": 5
+        }
+      }
+    },
+    "x264_br2000": {
+      "metrics": {
+        "M2": {
+          "success_rate": 0.7272727272727273,
+          "mae": 2.7945959595959593
+        },
+        "M4": {
+          "success_rate": 1.0,
+          "mae": 0.05951515151515144
+        },
+        "A": {
+          "success_rate": {
+            "mean": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "mae": {
+            "mean": 0.06404646464646467,
+            "min": 0.0554242424242426,
+            "max": 0.06890909090909084
+          }
+        },
+        "B": {
+          "success_rate": {
+            "mean": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "mae": {
+            "mean": 0.06386868686868692,
+            "min": 0.056939393939394,
+            "max": 0.06943434343434342
+          }
+        }
+      },
+      "paired_success_rate": {
+        "B-A": {
+          "delta": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "significant_up": 0,
+          "significant_down": 0,
+          "models": 5
+        },
+        "B-M4": {
+          "delta": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "significant_up": 0,
+          "significant_down": 0,
+          "models": 5
+        },
+        "B-M2": {
+          "delta": {
+            "mean": 0.2727272727272727,
+            "min": 0.2727272727272727,
+            "max": 0.2727272727272727
+          },
+          "significant_up": 5,
+          "significant_down": 0,
+          "models": 5
+        }
+      }
+    },
+    "x264_br1000": {
+      "metrics": {
+        "M2": {
+          "success_rate": 0.6666666666666666,
+          "mae": 3.736707070707072
+        },
+        "M4": {
+          "success_rate": 1.0,
+          "mae": 0.059656565656565616
+        },
+        "A": {
+          "success_rate": {
+            "mean": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "mae": {
+            "mean": 0.06267474747474752,
+            "min": 0.054616161616161674,
+            "max": 0.06746464646464646
+          }
+        },
+        "B": {
+          "success_rate": {
+            "mean": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "mae": {
+            "mean": 0.06115959595959604,
+            "min": 0.056414141414141486,
+            "max": 0.06761616161616163
+          }
+        }
+      },
+      "paired_success_rate": {
+        "B-A": {
+          "delta": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "significant_up": 0,
+          "significant_down": 0,
+          "models": 5
+        },
+        "B-M4": {
+          "delta": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "significant_up": 0,
+          "significant_down": 0,
+          "models": 5
+        },
+        "B-M2": {
+          "delta": {
+            "mean": 0.33333333333333337,
+            "min": 0.33333333333333337,
+            "max": 0.33333333333333337
+          },
+          "significant_up": 5,
+          "significant_down": 0,
+          "models": 5
+        }
+      }
+    },
+    "x264_br500": {
+      "metrics": {
+        "M2": {
+          "success_rate": 0.5353535353535354,
+          "mae": 3.8591515151515163
+        },
+        "M4": {
+          "success_rate": 1.0,
+          "mae": 0.05970707070707052
+        },
+        "A": {
+          "success_rate": {
+            "mean": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "mae": {
+            "mean": 0.06702828282828291,
+            "min": 0.0575555555555556,
+            "max": 0.07212121212121227
+          }
+        },
+        "B": {
+          "success_rate": {
+            "mean": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "mae": {
+            "mean": 0.0663050505050505,
+            "min": 0.06173737373737375,
+            "max": 0.07030303030303037
+          }
+        }
+      },
+      "paired_success_rate": {
+        "B-A": {
+          "delta": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "significant_up": 0,
+          "significant_down": 0,
+          "models": 5
+        },
+        "B-M4": {
+          "delta": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "significant_up": 0,
+          "significant_down": 0,
+          "models": 5
+        },
+        "B-M2": {
+          "delta": {
+            "mean": 0.46464646464646464,
+            "min": 0.46464646464646464,
+            "max": 0.46464646464646464
+          },
+          "significant_up": 5,
+          "significant_down": 0,
+          "models": 5
+        }
+      }
+    },
+    "x264_br250": {
+      "metrics": {
+        "M2": {
+          "success_rate": 0.5757575757575758,
+          "mae": 3.615515151515152
+        },
+        "M4": {
+          "success_rate": 1.0,
+          "mae": 0.060181818181818246
+        },
+        "A": {
+          "success_rate": {
+            "mean": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "mae": {
+            "mean": 0.068589898989899,
+            "min": 0.057626262626262706,
+            "max": 0.07430303030303041
+          }
+        },
+        "B": {
+          "success_rate": {
+            "mean": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "mae": {
+            "mean": 0.06518585858585865,
+            "min": 0.060373737373737524,
+            "max": 0.07121212121212132
+          }
+        }
+      },
+      "paired_success_rate": {
+        "B-A": {
+          "delta": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "significant_up": 0,
+          "significant_down": 0,
+          "models": 5
+        },
+        "B-M4": {
+          "delta": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "significant_up": 0,
+          "significant_down": 0,
+          "models": 5
+        },
+        "B-M2": {
+          "delta": {
+            "mean": 0.4242424242424242,
+            "min": 0.4242424242424242,
+            "max": 0.4242424242424242
+          },
+          "significant_up": 5,
+          "significant_down": 0,
+          "models": 5
+        }
+      }
+    },
+    "x264_br125": {
+      "metrics": {
+        "M2": {
+          "success_rate": 0.46464646464646464,
+          "mae": 4.758878787878788
+        },
+        "M4": {
+          "success_rate": 1.0,
+          "mae": 0.05954545454545444
+        },
+        "A": {
+          "success_rate": {
+            "mean": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "mae": {
+            "mean": 0.06971919191919193,
+            "min": 0.06012121212121221,
+            "max": 0.07705050505050494
+          }
+        },
+        "B": {
+          "success_rate": {
+            "mean": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "mae": {
+            "mean": 0.0704464646464647,
+            "min": 0.06687878787878794,
+            "max": 0.07811111111111123
+          }
+        }
+      },
+      "paired_success_rate": {
+        "B-A": {
+          "delta": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "significant_up": 0,
+          "significant_down": 0,
+          "models": 5
+        },
+        "B-M4": {
+          "delta": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "significant_up": 0,
+          "significant_down": 0,
+          "models": 5
+        },
+        "B-M2": {
+          "delta": {
+            "mean": 0.5353535353535354,
+            "min": 0.5353535353535354,
+            "max": 0.5353535353535354
+          },
+          "significant_up": 5,
+          "significant_down": 0,
+          "models": 5
+        }
+      }
+    },
+    "x265_br2000": {
+      "metrics": {
+        "M2": {
+          "success_rate": 0.696969696969697,
+          "mae": 2.7137777777777776
+        },
+        "M4": {
+          "success_rate": 1.0,
+          "mae": 0.05950505050505045
+        },
+        "A": {
+          "success_rate": {
+            "mean": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "mae": {
+            "mean": 0.06677979797979794,
+            "min": 0.05711111111111111,
+            "max": 0.07224242424242401
+          }
+        },
+        "B": {
+          "success_rate": {
+            "mean": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "mae": {
+            "mean": 0.06473131313131317,
+            "min": 0.05951515151515151,
+            "max": 0.0710303030303031
+          }
+        }
+      },
+      "paired_success_rate": {
+        "B-A": {
+          "delta": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "significant_up": 0,
+          "significant_down": 0,
+          "models": 5
+        },
+        "B-M4": {
+          "delta": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "significant_up": 0,
+          "significant_down": 0,
+          "models": 5
+        },
+        "B-M2": {
+          "delta": {
+            "mean": 0.303030303030303,
+            "min": 0.303030303030303,
+            "max": 0.303030303030303
+          },
+          "significant_up": 5,
+          "significant_down": 0,
+          "models": 5
+        }
+      }
+    },
+    "x265_br1000": {
+      "metrics": {
+        "M2": {
+          "success_rate": 0.6565656565656566,
+          "mae": 3.251878787878788
+        },
+        "M4": {
+          "success_rate": 1.0,
+          "mae": 0.05932323232323224
+        },
+        "A": {
+          "success_rate": {
+            "mean": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "mae": {
+            "mean": 0.06629494949494946,
+            "min": 0.060717171717171683,
+            "max": 0.07105050505050504
+          }
+        },
+        "B": {
+          "success_rate": {
+            "mean": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "mae": {
+            "mean": 0.0653494949494949,
+            "min": 0.06248484848484845,
+            "max": 0.07215151515151516
+          }
+        }
+      },
+      "paired_success_rate": {
+        "B-A": {
+          "delta": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "significant_up": 0,
+          "significant_down": 0,
+          "models": 5
+        },
+        "B-M4": {
+          "delta": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "significant_up": 0,
+          "significant_down": 0,
+          "models": 5
+        },
+        "B-M2": {
+          "delta": {
+            "mean": 0.3434343434343434,
+            "min": 0.3434343434343434,
+            "max": 0.3434343434343434
+          },
+          "significant_up": 5,
+          "significant_down": 0,
+          "models": 5
+        }
+      }
+    },
+    "x265_br500": {
+      "metrics": {
+        "M2": {
+          "success_rate": 0.5757575757575758,
+          "mae": 3.785454545454545
+        },
+        "M4": {
+          "success_rate": 1.0,
+          "mae": 0.05931313131313132
+        },
+        "A": {
+          "success_rate": {
+            "mean": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "mae": {
+            "mean": 0.06751111111111112,
+            "min": 0.061050505050505174,
+            "max": 0.07325252525252521
+          }
+        },
+        "B": {
+          "success_rate": {
+            "mean": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "mae": {
+            "mean": 0.0675979797979798,
+            "min": 0.0627272727272726,
+            "max": 0.07461616161616164
+          }
+        }
+      },
+      "paired_success_rate": {
+        "B-A": {
+          "delta": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "significant_up": 0,
+          "significant_down": 0,
+          "models": 5
+        },
+        "B-M4": {
+          "delta": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "significant_up": 0,
+          "significant_down": 0,
+          "models": 5
+        },
+        "B-M2": {
+          "delta": {
+            "mean": 0.4242424242424242,
+            "min": 0.4242424242424242,
+            "max": 0.4242424242424242
+          },
+          "significant_up": 5,
+          "significant_down": 0,
+          "models": 5
+        }
+      }
+    },
+    "x265_br250": {
+      "metrics": {
+        "M2": {
+          "success_rate": 0.41414141414141414,
+          "mae": 4.9346565656565655
+        },
+        "M4": {
+          "success_rate": 1.0,
+          "mae": 0.05919191919191908
+        },
+        "A": {
+          "success_rate": {
+            "mean": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "mae": {
+            "mean": 0.0655555555555556,
+            "min": 0.058222222222222196,
+            "max": 0.07016161616161623
+          }
+        },
+        "B": {
+          "success_rate": {
+            "mean": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "mae": {
+            "mean": 0.06333939393939395,
+            "min": 0.061030303030303074,
+            "max": 0.06686868686868677
+          }
+        }
+      },
+      "paired_success_rate": {
+        "B-A": {
+          "delta": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "significant_up": 0,
+          "significant_down": 0,
+          "models": 5
+        },
+        "B-M4": {
+          "delta": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "significant_up": 0,
+          "significant_down": 0,
+          "models": 5
+        },
+        "B-M2": {
+          "delta": {
+            "mean": 0.5858585858585859,
+            "min": 0.5858585858585859,
+            "max": 0.5858585858585859
+          },
+          "significant_up": 5,
+          "significant_down": 0,
+          "models": 5
+        }
+      }
+    },
+    "x265_br125": {
+      "metrics": {
+        "M2": {
+          "success_rate": 0.45454545454545453,
+          "mae": 4.6727878787878785
+        },
+        "M4": {
+          "success_rate": 1.0,
+          "mae": 0.06031313131313121
+        },
+        "A": {
+          "success_rate": {
+            "mean": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "mae": {
+            "mean": 0.07136161616161604,
+            "min": 0.0646060606060606,
+            "max": 0.07908080808080814
+          }
+        },
+        "B": {
+          "success_rate": {
+            "mean": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "mae": {
+            "mean": 0.06705858585858585,
+            "min": 0.06500000000000022,
+            "max": 0.07047474747474747
+          }
+        }
+      },
+      "paired_success_rate": {
+        "B-A": {
+          "delta": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "significant_up": 0,
+          "significant_down": 0,
+          "models": 5
+        },
+        "B-M4": {
+          "delta": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "significant_up": 0,
+          "significant_down": 0,
+          "models": 5
+        },
+        "B-M2": {
+          "delta": {
+            "mean": 0.5454545454545454,
+            "min": 0.5454545454545454,
+            "max": 0.5454545454545454
+          },
+          "significant_up": 5,
+          "significant_down": 0,
+          "models": 5
+        }
+      }
+    }
+  }
+}
