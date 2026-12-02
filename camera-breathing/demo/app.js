@@ -7,18 +7,35 @@ import * as dsp from "./dsp.js";
 
 const W = 320; // processing size, the size of the SCAMPS videos
 const H = 240;
-const MEDIAPIPE = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
-// The model the experiments used (src/breathing/roi.py).
-const POSE_MODEL =
-  "https://storage.googleapis.com/mediapipe-models/pose_landmarker/" +
-  "pose_landmarker_full/float16/1/pose_landmarker_full.task";
+// MediaPipe comes from this site (scripts/fetch_demo_assets.sh adds it at deploy time) and,
+// where it is missing (a local copy of the demo), from the public CDNs. The model is the one
+// the experiments used (src/breathing/roi.py).
+const LOCAL = new URL("mediapipe/", import.meta.url).href;
+const CDN = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
+const SOURCES = [
+  {
+    name: "this site",
+    bundle: `${LOCAL}vision_bundle.mjs`,
+    wasm: `${LOCAL}wasm`,
+    model: `${LOCAL}pose_landmarker_full.task`,
+  },
+  {
+    name: "cdn.jsdelivr.net and storage.googleapis.com",
+    bundle: `${CDN}/vision_bundle.mjs`,
+    wasm: `${CDN}/wasm`,
+    model:
+      "https://storage.googleapis.com/mediapipe-models/pose_landmarker/" +
+      "pose_landmarker_full/float16/1/pose_landmarker_full.task",
+  },
+];
+const STALL_S = 30; // a download that receives nothing for this long has failed
+const ENGINE_TIMEOUT_S = 120; // starting MediaPipe (it downloads its WebAssembly engine)
 const REGIONS = { sampleFps: 2, threshold: 0.5, minShoulderFrac: 0.5 }; // configs/protocol.yaml
 const LOCATE_S = 4; // seconds of pose samples before the regions are fixed
 const HISTORY_S = 40; // a little more than the longest window
 const MAX_GAP_S = 1; // a longer pause (hidden tab, stalled camera) restarts the measurement
 const KEYFRAME_EVERY = 250; // frames between keyframes, the x264 default
 const UPDATE_MS = 500;
-const MODEL_TIMEOUT_S = 60;
 const CODECS = [
   { name: "H.264", codec: "avc1.42001f", extra: { avc: { format: "annexb" } } },
   { name: "VP8", codec: "vp8", extra: {} },
@@ -258,16 +275,81 @@ function boxParam(name) {
 
 let landmarker = null;
 let loading = null; // the download in progress, shared by retries
+let source = SOURCES[0];
+
+/** This site when it has the MediaPipe files, otherwise the CDNs. */
+async function pickSource() {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 5000);
+  try {
+    const response = await fetch(SOURCES[0].model, { method: "HEAD", signal: controller.signal });
+    return response.ok ? SOURCES[0] : SOURCES[1];
+  } catch {
+    return SOURCES[1];
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/** Fetch a file with progress; fails when no data arrives for STALL_S seconds. */
+async function download(url, onProgress) {
+  const controller = new AbortController();
+  let timer;
+  const arm = () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => controller.abort(), STALL_S * 1000);
+  };
+  arm();
+  try {
+    const response = await fetch(url, { signal: controller.signal });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const total = Number(response.headers.get("content-length")) || 0;
+    const reader = response.body.getReader();
+    const parts = [];
+    let received = 0;
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      arm();
+      parts.push(value);
+      received += value.length;
+      onProgress(received, total);
+    }
+    const out = new Uint8Array(received);
+    let offset = 0;
+    for (const part of parts) {
+      out.set(part, offset);
+      offset += part.length;
+    }
+    return out;
+  } catch (e) {
+    throw controller.signal.aborted ? new Error(`no data for ${STALL_S} s`) : e;
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
 function poseLandmarker() {
   loading ??= (async () => {
-    const { FilesetResolver, PoseLandmarker } = await import(`${MEDIAPIPE}/vision_bundle.mjs`);
-    const files = await FilesetResolver.forVisionTasks(`${MEDIAPIPE}/wasm`);
-    landmarker = await PoseLandmarker.createFromOptions(files, {
-      baseOptions: { modelAssetPath: POSE_MODEL, delegate: "CPU" },
-      runningMode: "IMAGE",
-      numPoses: 1,
-    });
+    source = await pickSource();
+    const mb = (n) => (n / 1e6).toFixed(1);
+    const model = await download(source.model, (got, total) =>
+      setStatus(
+        `Downloading the pose model from ${source.name}: ${mb(got)}${total ? ` / ${mb(total)}` : ""} MB ` +
+          "(first visit only)…",
+      ),
+    );
+    setStatus(`Starting the pose model (its engine also comes from ${source.name})…`);
+    const { FilesetResolver, PoseLandmarker } = await withTimeout(import(source.bundle), ENGINE_TIMEOUT_S);
+    const files = await FilesetResolver.forVisionTasks(source.wasm);
+    landmarker = await withTimeout(
+      PoseLandmarker.createFromOptions(files, {
+        baseOptions: { modelAssetBuffer: model, delegate: "CPU" },
+        runningMode: "IMAGE",
+        numPoses: 1,
+      }),
+      ENGINE_TIMEOUT_S,
+    );
     return landmarker;
   })().catch((e) => {
     loading = null; // let "Find regions again" start a new download
@@ -423,13 +505,13 @@ async function locate() {
     return;
   }
   state.phase = "idle";
-  setStatus("Downloading the pose model (first visit only; this can take a while on a slow connection)…");
+  setStatus("Preparing the pose model…");
   try {
-    await withTimeout(poseLandmarker(), MODEL_TIMEOUT_S);
+    await poseLandmarker();
   } catch (e) {
     setStatus(
-      `Could not load the pose model from cdn.jsdelivr.net and storage.googleapis.com (${e.message}). ` +
-        "Check that these sites are reachable, then press “Find regions again”.",
+      `Could not load the pose model from ${source.name} (${e.message}). ` +
+        "Check the connection, then press “Find regions again”.",
       "error",
     );
     return;

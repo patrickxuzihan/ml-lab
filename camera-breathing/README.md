@@ -125,11 +125,11 @@ The analysis scripts read only `results/` and run in seconds to minutes on a lap
 
 ## Live demo
 
-[patrickxuzihan.github.io/ml-lab](https://patrickxuzihan.github.io/ml-lab/) runs two of the measurements on a webcam: breathing from shoulder motion (M1) and heart rate from face color (M3). Each is measured twice, on the camera image and on a copy that the browser compresses and decodes in real time with WebCodecs (H.264, or VP8 where H.264 is missing) at a bitrate the viewer picks. MediaPipe pose finds the regions over the first seconds, as in the experiments. There is no server: the page is a few static files in [demo/](demo/), published by [a GitHub Actions workflow](../.github/workflows/pages.yml), and no frame leaves the device.
+[patrickxuzihan.github.io/ml-lab](https://patrickxuzihan.github.io/ml-lab/) runs two of the measurements on a webcam: breathing from shoulder motion (M1) and heart rate from face color (M3). Each is measured twice, on the camera image and on a copy that the browser compresses and decodes in real time with WebCodecs (H.264, or VP8 where H.264 is missing) at a bitrate the viewer picks. MediaPipe pose finds the regions over the first seconds, as in the experiments. There is no server: the page is a few static files in [demo/](demo/), published by [a GitHub Actions workflow](../.github/workflows/pages.yml), and no frame leaves the device. MediaPipe and the pose model are served from the same site: the workflow downloads them with [scripts/fetch_demo_assets.sh](scripts/fetch_demo_assets.sh), checks their SHA-256 and adds them to the published files (they are not in git; Apache License 2.0, see [demo/third_party/](demo/third_party/)), so the page needs no third-party CDN.
 
 The signal processing in [demo/dsp.js](demo/dsp.js) is the evaluation protocol rewritten in JavaScript: the regions, the global Lucas–Kanade flow, POS, the Butterworth band-pass and the periodogram peak. [tests/test_demo.py](tests/test_demo.py) feeds the same inputs to it and to the Python code and requires the same output (it needs Node.js and is skipped without it). The demo is an illustration, not an experiment: the browser's encoder is not x264 or x265, and a live webcam is not a test video.
 
-To run it locally, serve the folder (`python -m http.server -d demo`) and open `http://localhost:8000`; browsers allow the camera on `localhost` and on HTTPS pages only.
+To run it locally, serve the folder (`python -m http.server -d demo`) and open `http://localhost:8000`; browsers allow the camera on `localhost` and on HTTPS pages only. Without a local `demo/mediapipe/` (`bash scripts/fetch_demo_assets.sh demo/mediapipe`), the page loads MediaPipe from public CDNs.
 
 ## More
 
