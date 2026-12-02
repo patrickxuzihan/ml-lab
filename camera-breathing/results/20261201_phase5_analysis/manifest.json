@@ -1,7 +1,7 @@
 {
-  "started_utc": "2026-12-01T01:59:03+00:00",
+  "started_utc": "2026-12-02T02:32:46+00:00",
   "git": {
-    "commit": "5bafa903674b857f3051976e044c2cad090e2697",
+    "commit": "ef11dc7f035531ada062f5f603ce758306db4469",
     "dirty": false
   },
   "python": "3.13.18",
@@ -16,10 +16,10 @@
   "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
   "ffprobe": "ffprobe version 6.1.1-3ubuntu5 Copyright (c) 2007-2023 the FFmpeg developers",
   "hardware": {
-    "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+    "platform": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39",
     "machine": "x86_64",
     "cpu_count": 4,
-    "memory_bytes": 16868573184,
+    "memory_bytes": 16868556800,
     "gpus": []
   },
   "inputs": [
@@ -31,6 +31,9 @@
     "20261128_scamps_deep-tune_s0",
     "20261128_scamps_deep-final_s0",
     "20261128_scamps_deep-eval_s0",
-    "20261128_ubfc_deep-eval_s0"
+    "20261128_ubfc_deep-eval_s0",
+    "20261202_scamps_deep-final-long_s0",
+    "20261203_scamps_deep-eval-long_s0",
+    "20261202_scamps_deep-eval-long_s0"
   ]
 }
