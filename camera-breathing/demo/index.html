@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Camera Breathing Demo</title>
+  <meta name="description" content="Breathing and heart rate from a webcam, before and after real-time video compression. Runs entirely in the browser.">
+  <style>
+    :root {
+      --bg: #fbfbfa; --surface: #ffffff; --text: #1d1d1b; --muted: #6b6b66; --border: #e2e1dc;
+      --grid: #e2e1dc; --accent: #257de0;
+      --raw: #257de0; --comp: #f47230; --shoulder: #00b894; --face: #f2a600;
+      color-scheme: light;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #161615; --surface: #1f1f1d; --text: #ecebe6; --muted: #a09f99; --border: #34332f;
+        --grid: #34332f; --accent: #5b9ef0;
+        --raw: #5b9ef0; --comp: #f58a52; --shoulder: #2ccfa9; --face: #f5b82e;
+        color-scheme: dark;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #161615; --surface: #1f1f1d; --text: #ecebe6; --muted: #a09f99; --border: #34332f;
+      --grid: #34332f; --accent: #5b9ef0;
+      --raw: #5b9ef0; --comp: #f58a52; --shoulder: #2ccfa9; --face: #f5b82e;
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    main { max-width: 760px; margin: 0 auto; padding: 32px 16px 48px; }
+    h1 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 8px; text-wrap: balance; }
+    h2 { font-size: 1rem; margin: 32px 0 8px; }
+    p { margin: 0 0 12px; }
+    a { color: var(--accent); }
+    .muted { color: var(--muted); }
+    .privacy {
+      border-left: 3px solid var(--shoulder); padding: 8px 12px; background: var(--surface);
+      border-radius: 0 6px 6px 0;
+    }
+    .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 20px 0 12px; }
+    button, select {
+      font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border);
+      border-radius: 6px; padding: 6px 12px; min-height: 36px;
+    }
+    button { cursor: pointer; }
+    button:disabled { opacity: 0.5; cursor: default; }
+    #start { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+    #status { color: var(--muted); min-height: 1.5em; }
+    .views { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    figure { margin: 0; }
+    figure canvas {
+      width: 100%; aspect-ratio: 4 / 3; display: block; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 6px; transform: scaleX(-1);
+    }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+    .legend { font-size: 0.85rem; color: var(--muted); margin-top: 8px; }
+    .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin: 0 4px 0 0; vertical-align: baseline; }
+    .box { display: inline-block; width: 12px; height: 9px; border: 2px solid; margin: 0 4px 0 0; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+    td.rate { font-variant-numeric: tabular-nums; }
+    .value { font-size: 1.5rem; font-weight: 600; line-height: 1.2; }
+    .sub { font-size: 0.8rem; color: var(--muted); }
+    .chart { width: 100%; height: 110px; display: block; }
+    .chart-title { font-size: 0.85rem; color: var(--muted); margin: 16px 0 2px; }
+    ul { padding-left: 20px; margin: 0 0 12px; }
+    li { margin-bottom: 4px; }
+    @media (max-width: 560px) {
+      .views { grid-template-columns: 1fr; }
+      .value { font-size: 1.2rem; }
+      th, td { padding: 6px 4px; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Breathing and heart rate from a webcam, before and after compression</h1>
+  <p>
+    A live version of the
+    <a href="https://github.com/patrickxuzihan/ml-lab/tree/main/camera-breathing">camera-breathing</a>
+    study. Breathing is measured from the up-and-down motion of the shoulders, heart rate from
+    tiny color changes of the face (POS). Both are measured twice: on the camera image, and on a
+    copy that the browser compresses and decodes in real time at the bitrate you choose.
+  </p>
+  <p class="privacy">
+    <strong>Privacy.</strong> Everything runs inside this tab. The video is never uploaded,
+    recorded or stored, and the compressed copy is made on your device. The page only downloads
+    code and the MediaPipe pose model from public servers.
+  </p>
+
+  <div class="controls">
+    <button id="start" type="button">Start camera</button>
+    <label>Compression
+      <select id="bitrate">
+        <option value="0">off</option>
+        <option value="1000">1000 kbps</option>
+        <option value="250">250 kbps</option>
+        <option value="125" selected>125 kbps</option>
+        <option value="60">60 kbps</option>
+      </select>
+    </label>
+    <button id="relocate" type="button" disabled>Find regions again</button>
+  </div>
+  <p id="status" role="status">Press “Start camera” and allow the camera.</p>
+
+  <div class="views">
+    <figure>
+      <canvas id="view-raw" width="320" height="240" aria-label="Camera image with the measurement regions"></canvas>
+      <figcaption><span class="swatch" style="background: var(--raw)"></span>Camera, 320×240 <span id="fps"></span></figcaption>
+    </figure>
+    <figure>
+      <canvas id="view-comp" width="320" height="240" aria-label="The same image after compression"></canvas>
+      <figcaption><span class="swatch" style="background: var(--comp)"></span><span id="comp-caption">Compression off</span></figcaption>
+    </figure>
+  </div>
+  <p class="legend">
+    <span class="box" style="border-color: var(--shoulder)"></span>shoulder band (breathing)
+    &nbsp; <span class="box" style="border-color: var(--face)"></span>face box (heart rate)
+  </p>
+
+  <h2>Rates</h2>
+  <table>
+    <thead>
+      <tr><th></th><th>Camera</th><th>Compressed</th><th>Difference</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Breathing<br><span class="sub">breaths/min, 30 s window</span></th>
+        <td class="rate"><div class="value" id="breath-raw">–</div><div class="sub" id="breath-raw-q"></div></td>
+        <td class="rate"><div class="value" id="breath-comp">–</div><div class="sub" id="breath-comp-q"></div></td>
+        <td class="rate"><div class="value" id="breath-diff">–</div></td>
+      </tr>
+      <tr>
+        <th scope="row">Heart rate<br><span class="sub">beats/min, 10 s window</span></th>
+        <td class="rate"><div class="value" id="heart-raw">–</div><div class="sub" id="heart-raw-q"></div></td>
+        <td class="rate"><div class="value" id="heart-comp">–</div><div class="sub" id="heart-comp-q"></div></td>
+        <td class="rate"><div class="value" id="heart-diff">–</div></td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="sub" style="margin-top: 6px">
+    Peak quality: how far the spectral peak stands out from the rest of the band (dB). Low values
+    mean the estimate is unreliable.
+  </p>
+
+  <p class="chart-title">Breathing signal, band-passed (each line scaled to its own peak)</p>
+  <canvas class="chart" id="chart-breath" aria-label="Breathing waveform"></canvas>
+  <p class="chart-title">Pulse signal, band-passed</p>
+  <canvas class="chart" id="chart-heart" aria-label="Pulse waveform"></canvas>
+
+  <h2>What to expect</h2>
+  <ul>
+    <li>In the study, breathing from shoulder motion survived heavy compression, while the face-color
+      signals already lost accuracy at the mildest lossy setting. Lower the bitrate: the heart rate
+      on the compressed copy is usually the first to drift away.</li>
+    <li>Sit still, about an arm's length away, with both shoulders in view and even, steady light on
+      the face. Breathe normally. Talking and moving disturb both signals.</li>
+    <li>The browser's encoder is not the one used in the study (x264 and x265), and a live webcam is
+      noisier than the test videos, so the numbers here are an illustration, not a result.</li>
+    <li>This is a demonstration, not a medical device.</li>
+  </ul>
+
+  <h2>How it works</h2>
+  <ul>
+    <li>MediaPipe pose finds the face and shoulders over the first 4 seconds; the regions then stay fixed.</li>
+    <li>Breathing: vertical motion of the shoulder band between frames (global Lucas–Kanade flow),
+      summed into a displacement signal.</li>
+    <li>Heart rate: mean color of the face box, combined with POS over 1.6 s windows.</li>
+    <li>Rates: linear detrend, Butterworth band-pass (0.1–0.7 Hz breathing, 0.7–3 Hz heart),
+      Hann periodogram, highest peak, updated every half second. The code is the study's evaluation
+      protocol rewritten in JavaScript and tested against the Python version.</li>
+    <li>Compression: WebCodecs encodes each processed frame (H.264, or VP8 where H.264 is missing) at
+      the chosen bitrate, decodes it, and measures the decoded frame in the same regions.</li>
+  </ul>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

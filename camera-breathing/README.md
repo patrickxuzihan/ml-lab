@@ -9,6 +9,8 @@ Video from phones, video calls and cloud storage is almost always compressed bef
 3. At a fixed bitrate, how should frame rate and resolution be traded off for each measurement?
 4. Can one targeted fix, training a model with compressed videos, recover accuracy at low bitrates?
 
+**Live demo:** [patrickxuzihan.github.io/ml-lab](https://patrickxuzihan.github.io/ml-lab/) measures breathing and heart rate from your webcam, before and after real-time compression, entirely in the browser ([details](#live-demo)).
+
 Every number on this page comes from a file under [`results/`](results/); the headline numbers are collected, with their confidence intervals, in [`results/20261202_summary/tables.md`](results/20261202_summary/tables.md). Brackets are 95% confidence intervals from a bootstrap over subjects; `*` marks a paired difference whose interval excludes zero. A window is a success when the estimate is within ±2 breaths/min (breathing) or ±5 beats/min (heart rate) of the reference.
 
 ## Results
@@ -121,7 +123,15 @@ The experiments ran on Google Colab through two launcher notebooks: [notebooks/c
 
 The analysis scripts read only `results/` and run in seconds to minutes on a laptop: `python analysis/summary.py` rebuilds every number and figure on this page.
 
+## Live demo
+
+[patrickxuzihan.github.io/ml-lab](https://patrickxuzihan.github.io/ml-lab/) runs two of the measurements on a webcam: breathing from shoulder motion (M1) and heart rate from face color (M3). Each is measured twice, on the camera image and on a copy that the browser compresses and decodes in real time with WebCodecs (H.264, or VP8 where H.264 is missing) at a bitrate the viewer picks. MediaPipe pose finds the regions over the first seconds, as in the experiments. There is no server: the page is a few static files in [demo/](demo/), published by [a GitHub Actions workflow](../.github/workflows/pages.yml), and no frame leaves the device.
+
+The signal processing in [demo/dsp.js](demo/dsp.js) is the evaluation protocol rewritten in JavaScript: the regions, the global Lucas–Kanade flow, POS, the Butterworth band-pass and the periodogram peak. [tests/test_demo.py](tests/test_demo.py) feeds the same inputs to it and to the Python code and requires the same output (it needs Node.js and is skipped without it). The demo is an illustration, not an experiment: the browser's encoder is not x264 or x265, and a live webcam is not a test video.
+
+To run it locally, serve the folder (`python -m http.server -d demo`) and open `http://localhost:8000`; browsers allow the camera on `localhost` and on HTTPS pages only.
+
 ## More
 
-- Plan and phases: [GUIDE.md](GUIDE.md). Notes, in Chinese: datasets and licences ([00](notes/00-datasets.md)), data checks ([01](notes/01-data.md)), literature ([01](notes/01-literature.md)), protocol ([02](notes/02-protocol.md)), uncompressed baseline ([03](notes/03-baseline.md)), compression ([04](notes/04-compression.md)), deep model ([05](notes/05-improvement.md)).
+- Plan and phases: [GUIDE.md](GUIDE.md). Notes, in Chinese: datasets and licences ([00](notes/00-datasets.md)), data checks ([01](notes/01-data.md)), literature ([01](notes/01-literature.md)), protocol ([02](notes/02-protocol.md)), uncompressed baseline ([03](notes/03-baseline.md)), compression ([04](notes/04-compression.md)), deep model ([05](notes/05-improvement.md)), write-up and demo ([06](notes/06-writeup.md)).
 - Public datasets only, used under their research licences; no images or video of real people are stored in this repository.
