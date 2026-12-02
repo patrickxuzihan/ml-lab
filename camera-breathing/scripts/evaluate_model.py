@@ -404,9 +404,14 @@ def main(argv: list[str] | None = None) -> int:
         for r in classic_run.records()
         if r.get("status") == "ok" and "setting" in r
     }
+    trained = {r["id"] for r in final.records() if r["status"] == "ok"}
+    missing = [j for j in final.saved_config().get("jobs", []) if j not in trained]
+    if missing or not trained:
+        raise SystemExit(
+            f"{args.final_run} is not finished ({len(trained)} models trained; missing "
+            f"{missing}): finish the training first"
+        )
     names = sorted(model_name(r) for r in final.records() if r["status"] == "ok")
-    if not names:
-        raise SystemExit(f"{args.final_run} has no trained models")
     protocol = eval_protocol(protocol, train_cfg["measure"], names)
     run = RunDir(args.results_root, args.run_id)
     config = {"dataset": args.dataset, "final_run": args.final_run,
