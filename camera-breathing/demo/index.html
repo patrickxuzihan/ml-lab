@@ -8,21 +8,21 @@
   <style>
     :root {
       --bg: #fbfbfa; --surface: #ffffff; --text: #1d1d1b; --muted: #6b6b66; --border: #e2e1dc;
-      --grid: #e2e1dc; --accent: #257de0;
+      --grid: #e2e1dc; --accent: #257de0; --error: #c4314b;
       --raw: #257de0; --comp: #f47230; --shoulder: #00b894; --face: #f2a600;
       color-scheme: light;
     }
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
         --bg: #161615; --surface: #1f1f1d; --text: #ecebe6; --muted: #a09f99; --border: #34332f;
-        --grid: #34332f; --accent: #5b9ef0;
+        --grid: #34332f; --accent: #5b9ef0; --error: #f0727f;
         --raw: #5b9ef0; --comp: #f58a52; --shoulder: #2ccfa9; --face: #f5b82e;
         color-scheme: dark;
       }
     }
     :root[data-theme="dark"] {
       --bg: #161615; --surface: #1f1f1d; --text: #ecebe6; --muted: #a09f99; --border: #34332f;
-      --grid: #34332f; --accent: #5b9ef0;
+      --grid: #34332f; --accent: #5b9ef0; --error: #f0727f;
       --raw: #5b9ef0; --comp: #f58a52; --shoulder: #2ccfa9; --face: #f5b82e;
       color-scheme: dark;
     }
@@ -50,6 +50,7 @@
     button:disabled { opacity: 0.5; cursor: default; }
     #start { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
     #status { color: var(--muted); min-height: 1.5em; }
+    #status[data-kind="error"] { color: var(--error); font-weight: 600; }
     .views { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     figure { margin: 0; }
     figure canvas {
